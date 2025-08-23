@@ -434,6 +434,7 @@ array_impls!(
 // 2. buf[len - 1] == 0
 // 3. buf[i].is_ascii() for 0 <= i < len - 1
 #[derive(Clone)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct PathBuf {
     buf: [c_char; PathBuf::MAX_SIZE_PLUS_ONE],
     // NOTE `len` DOES include the final null byte

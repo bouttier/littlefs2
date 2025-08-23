@@ -46,6 +46,7 @@ ll-assertions = ["littlefs2-sys/assertions"]
 # enable trace in backend C code
 ll-trace = ["littlefs2-sys/trace"]
 c-stubs = []
+defmt = ["littlefs2-core/defmt"]
 
 log-all = []
 log-none = []

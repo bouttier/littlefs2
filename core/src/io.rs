@@ -123,6 +123,7 @@ pub type Result<T, E = Error> = core::result::Result<T, E>;
 /// assert_eq!(Error::new(-5), Some(Error::IO));
 /// ```
 #[derive(Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Error {
     code: c_int,
 }
