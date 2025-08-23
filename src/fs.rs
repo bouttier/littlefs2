@@ -179,7 +179,7 @@ impl<Storage: driver::Storage> Allocation<Storage> {
             metadata_max: 0,
             inline_max: 0,
             disk_version: DISK_VERSION.into(),
-            flags: config.mount_flags.bits(),
+            //flags: config.mount_flags.bits(),
         };
 
         Self {
