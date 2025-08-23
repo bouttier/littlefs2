@@ -606,7 +606,7 @@ fn shrinking() {
         &[42; 1024]
     );
 
-    fs.shrink(RamStorage::BLOCK_COUNT).unwrap();
+    fs.grow(RamStorage::BLOCK_COUNT).unwrap();
     assert_eq!(fs.read::<10>(path!("some-file")).unwrap(), &[42; 10]);
     assert_eq!(
         fs.read::<1024>(path!("some-large-file")).unwrap(),
@@ -633,7 +633,7 @@ fn shrinking_full() {
     }
 
     assert!(matches!(
-        fs.shrink(RamStorage::BLOCK_COUNT),
+        fs.grow(RamStorage::BLOCK_COUNT),
         Err(Error::DIR_NOT_EMPTY)
     ))
 }
